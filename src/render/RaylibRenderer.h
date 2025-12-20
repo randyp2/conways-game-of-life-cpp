@@ -1,3 +1,8 @@
+/**
+ * @file RaylibRenderer.h
+ * @brief Renderer class to draw on our window
+ *
+ */
 #pragma once
 #include "../core/Grid.h"
 

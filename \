@@ -1,0 +1,48 @@
+#include "../core/LifeEngine.h"
+
+
+/**
+ * @brief Compute next generation from current generation
+ * @params currGen - Grid of current gen
+ * @params nextGen - Calculated grid of next gen from currGen
+ * 
+ * Implementation 
+ */
+void LifeEngine::step (const Grid& currGen, Grid &nextGen) {
+    
+
+    /**
+     * ========================= RULES ========================
+     *  1) Underpopulation: Live cell with fewer than
+     *  2 live neighbors die
+     *
+     *  2) Stasis: Live cell w/ 2 or 3 neighbors lives
+     *  onto next generation
+     *
+     *  3) Overpopulation: Live cell wiht more than 3
+     *  live neighbors die
+     *  
+     *  4) Reproduction: Dead cell with 3 live neighbors
+     *  becomes a live cell 
+     * 
+     * =======================================================
+     */
+
+
+    // Iterate through all cells and apply the game rules
+    const std::size_t rows = currGen.getNumRows();
+    const std::size_t cols = currGen.getNumCols();
+
+
+    for (std::size_t row = 0; row < rows; ++row) {
+    
+        for (std::size_t col = 0; col < cols; ++col) {
+
+                
+        }
+
+    }
+
+
+
+}

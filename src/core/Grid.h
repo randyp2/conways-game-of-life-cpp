@@ -8,10 +8,10 @@
  *
  */
 #pragma once // Acts like traditional header guards
+#include <utility>
 #include <vector>
-
- 
 #include <cstddef>
+
 class Grid {
 
     private: 
@@ -38,7 +38,19 @@ class Grid {
         std::size_t getNumCols() const { return num_cols; }
 
         // -- Cell access
-        int getCell(int row, int col) const { return cells[row][col];}
-        void setCell(int row, int col, int val) {cells[row][col] = val;} 
+        int getCell(std::size_t row, std::size_t col) const { return cells[row][col];}
+        
+        void setCell(std::size_t row, std::size_t col, int val) {
+            if (row < num_rows && col < num_cols)
+                cells[row][col] = val;
+        } 
 
+        // -- Advance to next generation
+        void swap(Grid& nextGen) {
+
+            std::swap(num_rows, nextGen.num_rows);
+            std::swap(num_cols, nextGen.num_cols);
+            std::swap(cells, nextGen.cells);
+
+        }
 };
